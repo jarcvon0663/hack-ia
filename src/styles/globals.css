@@ -5,13 +5,6 @@
   --foreground: #171717;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
@@ -22,5 +15,124 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  margin: 0;
+  padding: 0;
+}
+
+/* --- ESTILOS BASE (MOBILE-FIRST) --- */
+
+.chat-container {
+  /* Ocupa toda la pantalla en móviles, pero con un máximo en desktop */
+  width: 100%;
+  max-width: 800px; 
+  margin: 0 auto; /* Centra el contenedor en pantallas grandes */
+  padding: 12px;
+  box-sizing: border-box; /* Clave: El padding no aumenta el ancho total */
+  display: flex;
+  flex-direction: column;
+  height: 100vh; /* Ocupa toda la altura de la pantalla */
+}
+
+h1 {
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.subtitle {
+  margin-top: 4px;
+  color: #666;
+}
+
+.chat-box {
+  flex-grow: 1; /* Hace que la caja de chat ocupe el espacio disponible */
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 12px;
+  background: #fff;
+  overflow-y: auto; /* Permite scroll si los mensajes exceden el alto */
+  margin-top: 16px;
+}
+
+.message-row {
+  display: flex;
+  margin-bottom: 12px;
+}
+
+.message {
+  /* En móviles, los mensajes pueden ser un poco más anchos */
+  max-width: 90%; 
+  padding: 10px 14px;
+  border-radius: 18px;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.user {
+  justify-content: flex-end;
+}
+
+.user-msg {
+  background: #DCF8C6;
+  border: 1px solid #cfe9ba;
+  color: #333;
+}
+
+.assistant {
+  justify-content: flex-start;
+}
+
+.assistant-msg {
+  background: #F1F1F1;
+  border: 1px solid #eee;
+  color: #333;
+}
+
+.chat-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.chat-form input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  outline: none;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.04);
+  font-size: 16px;
+}
+
+.chat-form button {
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: none;
+  background: #1a73e8;
+  color: #fff;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.chat-form button:hover {
+    background: #0b57d0;
+}
+
+.chat-form button:disabled {
+  background: #8ab4f8;
+  cursor: not-allowed;
+}
+
+
+/* --- AJUSTES PARA PANTALLAS MÁS GRANDES (TABLETS Y DESKTOP) --- */
+
+@media (min-width: 768px) {
+  .message {
+    /* En pantallas grandes, reducimos el ancho para mejorar la legibilidad */
+    max-width: 80%;
+  }
 }
